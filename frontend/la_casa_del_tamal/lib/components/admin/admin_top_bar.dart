@@ -26,24 +26,19 @@ class AdminPerfil extends StatelessWidget {
   }
 }
 
-/// Barra superior: flecha de volver a la izquierda, perfil + ADMIN a la derecha.
+/// Barra superior: perfil + ADMIN a la derecha (sin flecha de volver,
+/// porque estas pantallas son pestañas del shell).
 class AdminTopBar extends StatelessWidget {
   const AdminTopBar({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 12, 24, 0),
+    return const Padding(
+      padding: EdgeInsets.fromLTRB(12, 12, 24, 0),
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.end,
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          IconButton(
-            icon: const Icon(Icons.arrow_back, color: Colors.white),
-            onPressed: () => Navigator.of(context).maybePop(),
-          ),
-          const Spacer(),
-          const AdminPerfil(),
-        ],
+        children: [AdminPerfil()],
       ),
     );
   }

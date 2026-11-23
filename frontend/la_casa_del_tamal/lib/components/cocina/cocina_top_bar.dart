@@ -35,23 +35,18 @@ class CocinaPerfil extends StatelessWidget {
       );
 }
 
-/// Flecha de volver a la izquierda; perfil y "Cocina" a la derecha.
+/// Perfil y "Cocina" a la derecha (sin flecha de volver,
+/// porque estas pantallas son pestañas del shell).
 class CocinaTopBar extends StatelessWidget {
   const CocinaTopBar({super.key});
 
   @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(12, 12, 24, 0),
+  Widget build(BuildContext context) => const Padding(
+        padding: EdgeInsets.fromLTRB(12, 12, 24, 0),
         child: Row(
+          mainAxisAlignment: MainAxisAlignment.end,
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            IconButton(
-              icon: const Icon(Icons.arrow_back, color: Colors.white),
-              onPressed: () => Navigator.of(context).maybePop(),
-            ),
-            const Spacer(),
-            const CocinaPerfil(),
-          ],
+          children: [CocinaPerfil()],
         ),
       );
 }

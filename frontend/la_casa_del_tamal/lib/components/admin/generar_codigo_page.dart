@@ -14,7 +14,10 @@ class GenerarCodigoPage extends StatefulWidget {
 }
 
 class _GenerarCodigoPageState extends State<GenerarCodigoPage> {
-  String _rolSeleccionado = 'mesero'; 
+  // Clave propia: esta pantalla tiene su propio Scaffold, así que no puede
+  // usar el shellScaffoldKey ni Scaffold.of(context) para abrir el drawer.
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+  String _rolSeleccionado = 'mesero';
   String _codigoGenerado = '';
   bool _cargando = false;
 
@@ -57,6 +60,7 @@ class _GenerarCodigoPageState extends State<GenerarCodigoPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      key: _scaffoldKey,
       backgroundColor: AppEstilos.fondoOscuro,
       endDrawer: const AdminDrawer(),
       floatingActionButton: const ChatFab(),
@@ -78,15 +82,11 @@ class _GenerarCodigoPageState extends State<GenerarCodigoPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  IconButton(
-                    icon: const Icon(Icons.arrow_back, color: Colors.white),
-                    onPressed: () => Navigator.pop(context),
-                  ),
                   // Tocar el perfil abre la barra lateral (cerrar sesión, etc.).
                   InkWell(
-                    onTap: () => Scaffold.of(context).openEndDrawer(),
+                    onTap: () => _scaffoldKey.currentState?.openEndDrawer(),
                     child: const Column(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [

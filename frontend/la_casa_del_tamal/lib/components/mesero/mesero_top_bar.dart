@@ -49,25 +49,19 @@ class MeseroPerfil extends StatelessWidget {
       );
 }
 
-/// Salir a la izquierda; perfil y "Mesero" debajo, a la derecha.
+/// Perfil y "Mesero" debajo, a la derecha (sin flecha de volver,
+/// porque estas pantallas son pestañas del shell).
 class MeseroTopBar extends StatelessWidget {
   const MeseroTopBar({super.key});
 
   @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(20, 14, 24, 0),
+  Widget build(BuildContext context) => const Padding(
+        padding: EdgeInsets.fromLTRB(20, 14, 24, 0),
         child: Row(
+          mainAxisAlignment: MainAxisAlignment.end,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            InkWell(
-              onTap: () => Navigator.of(context).maybePop(),
-              child: const Padding(
-                padding: EdgeInsets.all(4),
-                child: Icon(Icons.arrow_back, color: Colors.white70, size: 28),
-              ),
-            ),
-            const Spacer(),
-            const Column(
+            Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [MeseroPerfil(), SizedBox(height: 2), MeseroTitulo(tamano: 17)],
             ),
